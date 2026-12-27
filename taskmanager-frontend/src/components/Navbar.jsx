@@ -33,13 +33,15 @@ function Navbar() {
 
   function handleLogout() {
     localStorage.removeItem("token");
+   
     setUser(null);
     setIsOpen(false);
+     window.dispatchEvent(new Event("authChanged"));
     navigate("/");
   }
 
   return (
-    <nav className="bg-white shadow-sm">
+    <nav className="bg-white shadow-sm sticky top-0 z-50">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link to="/" className="text-2xl font-bold text-blue-600">
           TaskManager

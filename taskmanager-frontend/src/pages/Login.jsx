@@ -19,6 +19,9 @@ function Login() {
 
       localStorage.setItem("token", result.token);
 
+      localStorage.setItem("token", result.token);
+      window.dispatchEvent(new Event("authChanged"));
+
       navigate("/dashboard");
     } catch (error) {
       setMessage(error.message);
