@@ -1,0 +1,26 @@
+# Backend configuration and secrets
+**/appsettings.json
+**/appsettings.*.json
+**/secrets.json
+
+# Backend build files
+**/bin/
+**/obj/
+
+# Frontend dependencies
+**/node_modules/
+
+# Frontend production build
+**/dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# macOS files
+.DS_Store
