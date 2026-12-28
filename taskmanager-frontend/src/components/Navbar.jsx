@@ -78,7 +78,7 @@ function Navbar() {
                 <button
                   type="button"
                   onClick={() => setIsOpen(!isOpen)}
-                  className="flex size-8 items-center justify-center rounded-full bg-gray-400 text-white hover:bg-gray-600"
+                  className="flex size-8 items-center justify-center rounded-full text-gray-600 hover:bg-gray-200"
                   aria-label="Open profile"
                 >
                   <UserRound size={24} />

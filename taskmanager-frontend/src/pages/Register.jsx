@@ -294,7 +294,7 @@ function Register() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-lg bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:opacity-50"
+                className="w-full rounded-lg bg-blue-600 py-3 font-semibold shadow-2xl shadow-blue-600/50 text-white transition hover:bg-blue-700 disabled:opacity-50"
               >
                 {loading ? "Sending OTP..." : "Register"}
               </button>
