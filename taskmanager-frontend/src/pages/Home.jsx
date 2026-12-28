@@ -3,36 +3,36 @@ import photo from "../assets/photo.jpg";
 
 function Home() {
   return (
-    <div className="mx-auto max-w-7xl px-6 py-16">
-      <div className="flex flex-col items-center justify-between gap-12 md:flex-row">
+    <div id="home" className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+     <div className="flex flex-col items-center justify-between gap-8 sm:gap-10 md:flex-row md:gap-12">
         {/* Left Content */}
-        <div className="w-full md:w-1/2">
-          <span className="mb-5 inline-block rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-600">
+        <div className="w-full min-w-0 md:w-1/2">
+          <span className="mb-5 inline-block rounded-full bg-blue-100 px-3 py-2 text-xs font-semibold text-blue-600 sm:px-4 sm:text-sm">
             YOUR PRODUCTIVITY PARTNER
           </span>
 
-          <h1 className="mb-6 text-4xl font-bold leading-tight text-gray-900 md:text-5xl lg:text-6xl">
+          <h1 className="mb-5 text-3xl font-bold leading-tight text-gray-900 sm:text-4xl md:mb-6 md:text-5xl lg:text-6xl">
             Organize Your Work.
             <span className="text-blue-600"> Achieve More.</span>
           </h1>
 
-          <p className="mb-8 max-w-lg text-lg leading-relaxed text-gray-500">
+          <p className="mb-7 max-w-lg text-base leading-relaxed text-gray-500 sm:text-lg md:mb-8">
             Manage your daily tasks, track your progress, and stay focused on
             what matters most. Everything you need to stay productive in one
             place.
           </p>
 
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <Link
               to="/register"
-              className="rounded-lg bg-blue-600 px-7 py-3 font-semibold text-white shadow-md transition hover:bg-blue-700"
+              className="w-full rounded-lg bg-blue-600 px-7 py-3 text-center font-semibold text-white shadow-md transition hover:bg-blue-700 sm:w-auto"
             >
               Get Started
             </Link>
 
             <Link
               to="/login"
-              className="rounded-lg border border-gray-300 px-7 py-3 font-semibold text-gray-700 transition hover:bg-gray-100"
+              className="rounded-lg border border-gray-300 px-7 py-3 text-center font-semibold text-gray-700 transition hover:bg-gray-100"
             >
               Login
             </Link>
@@ -44,9 +44,9 @@ function Home() {
         </div>
 
         {/* Right Image */}
-        <div className="w-full md:w-1/2">
+        <div className="w-full min-w-0 md:w-1/2">
           <img
-            className="h-auto max-h-[500px] w-full rounded-tl-4xl rounded-br-4xl object-cover shadow-xl"
+            className="h-auto max-h-[500px] w-full rounded-tl-3xl rounded-br-3xl object-cover shadow-xl sm:rounded-tl-4xl sm:rounded-br-4xl"
             src={photo}
             alt="TaskManager productivity workspace"
           />
@@ -54,13 +54,13 @@ function Home() {
       </div>
 
       {/* Features Section */}
-      <section id="features" className="mt-20 py-16">
+      <section id="features" className="mt-12 py-12 sm:mt-16 sm:py-16 lg:mt-20">
         <div className="mb-12 text-center">
           <span className="rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-600">
             OUR FEATURES
           </span>
 
-          <h2 className="mt-5 text-3xl font-bold text-gray-900 md:text-4xl">
+         <h2 className="mt-5 text-2xl font-bold text-gray-900 sm:text-3xl md:text-4xl">
             Everything You Need to Stay Productive
           </h2>
 
@@ -70,8 +70,8 @@ function Home() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+          <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:p-6">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100 text-2xl">
               📋
             </div>
@@ -84,7 +84,7 @@ function Home() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:p-6">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-green-100 text-2xl">
               📊
             </div>
@@ -97,7 +97,7 @@ function Home() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:p-6">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-yellow-100 text-2xl">
               🎯
             </div>
@@ -109,7 +109,7 @@ function Home() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:p-6">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-purple-100 text-2xl">
               🔒
             </div>
@@ -124,13 +124,13 @@ function Home() {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-20">
+     <section id="work" className="py-12 sm:py-16 lg:py-20">
         <div className="mb-12 text-center">
           <span className="rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-600">
             HOW IT WORKS
           </span>
 
-          <h2 className="mt-5 text-3xl font-bold text-gray-900 md:text-4xl">
+          <h2 className="mt-5 text-2xl font-bold text-gray-900 sm:text-3xl md:text-4xl">
             Get Started in Three Simple Steps
           </h2>
 
@@ -140,9 +140,9 @@ function Home() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3 lg:gap-8">
           {/* Step 1 */}
-          <div className="rounded-xl bg-white p-8 text-center shadow-sm">
+          <div className="rounded-xl bg-white p-6 sm:p-8 text-center shadow-sm">
             <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 text-2xl font-bold text-blue-600">
               01
             </div>
@@ -158,7 +158,7 @@ function Home() {
           </div>
 
           {/* Step 2 */}
-          <div className="rounded-xl bg-white p-8 text-center shadow-sm">
+          <div className="rounded-xl bg-white p-6 sm:p-8 text-center shadow-sm">
             <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 text-2xl font-bold text-blue-600">
               02
             </div>
@@ -174,7 +174,7 @@ function Home() {
           </div>
 
           {/* Step 3 */}
-          <div className="rounded-xl bg-white p-8 text-center shadow-sm">
+          <div className="rounded-xl bg-white p-6 sm:p-8 text-center shadow-sm">
             <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 text-2xl font-bold text-blue-600">
               03
             </div>
@@ -192,13 +192,13 @@ function Home() {
       </section>
 
       {/* Dashboard Preview Section */}
-      <section className="py-20">
+      <section id="dash" className="py-12 sm:py-16 lg:py-20">
         <div className="mb-12 text-center">
           <span className="rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-600">
             YOUR DASHBOARD
           </span>
 
-          <h2 className="mt-5 text-3xl font-bold text-gray-900 md:text-4xl">
+          <h2 className="mt-5 text-2xl font-bold text-gray-900 sm:text-3xl md:text-4xl">
             Your Productivity at a Glance
           </h2>
 
@@ -208,7 +208,7 @@ function Home() {
           </p>
         </div>
 
-        <div className="mx-auto max-w-5xl rounded-2xl border border-gray-200 bg-white p-5 shadow-xl md:p-8">
+        <div className="mx-auto w-full max-w-5xl rounded-2xl border border-gray-200 bg-white p-4 shadow-xl sm:p-5 md:p-8">
           {/* Dashboard Header */}
           <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
@@ -293,20 +293,20 @@ function Home() {
       </section>
 
       {/* Call To Action Section */}
-      <section className="py-16">
-        <div className="rounded-2xl bg-blue-600 px-6 py-16 text-center shadow-lg md:px-16">
-          <h2 className="mb-5 text-3xl font-bold text-white md:text-4xl">
+      <section className="py-12 sm:py-16">
+        <div className="rounded-2xl bg-blue-600 px-5 py-10 text-center shadow-lg sm:px-8 sm:py-12 md:px-16 md:py-16">
+          <h2 className="mb-5 text-2xl font-bold text-white sm:text-3xl md:text-4xl">
             Ready to Get More Done?
           </h2>
 
-          <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-blue-100">
+          <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-blue-100 sm:text-lg">
             Take control of your daily tasks, stay organized, and achieve your
             goals. Start your productivity journey with TaskManager today.
           </p>
 
           <Link
             to="/register"
-            className="inline-block rounded-lg bg-white px-8 py-3 font-semibold text-blue-600 shadow-md transition hover:bg-blue-50"
+            className="inline-block w-full rounded-lg bg-white px-8 py-3 text-center font-semibold text-blue-600 shadow-md transition hover:bg-blue-50 sm:w-auto"
           >
             Create Your Free Account
           </Link>

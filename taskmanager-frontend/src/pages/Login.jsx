@@ -21,7 +21,6 @@ function Login() {
 
       localStorage.setItem("token", result.token);
 
-      localStorage.setItem("token", result.token);
       window.dispatchEvent(new Event("authChanged"));
 
       navigate("/dashboard");
@@ -68,7 +67,10 @@ function Login() {
               <input
                 type="email"
                 value={email}
-                onChange={(event) => setEmail(event.target.value)}
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                  setMessage("");
+                }}
                 placeholder="Enter your email"
                 required
                 className="w-full rounded-lg border-b border-gray-500 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"

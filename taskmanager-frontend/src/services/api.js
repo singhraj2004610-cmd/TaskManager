@@ -90,10 +90,24 @@ export async function loginUser(email, password) {
     }),
   })
 
-  const data = await response.json()
+  const responseText = await response.text()
+  let data
+
+  try {
+    data = JSON.parse(responseText)
+  } catch {
+    data = responseText
+  }
 
   if (!response.ok) {
-    throw new Error(data.message || data.title || 'Login failed.')
+    const errorMessage =
+      typeof data === 'string' ? data : data?.message || data?.title
+
+    throw new Error(errorMessage || 'Login failed.')
+  }
+
+  if (!data || typeof data !== 'object') {
+    throw new Error('Invalid response from server.')
   }
 
   return data

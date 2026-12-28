@@ -179,7 +179,7 @@ function Dashboard() {
 
   const filteredTasks = tasks;
   return (
-    <div className="space-y-8">
+    <div className="w-full min-w-0 space-y-8">
       {/* Dashboard heading */}
       <div>
         <h1 className="text-3xl font-bold text-gray-800">Dashboard</h1>
@@ -194,7 +194,7 @@ function Dashboard() {
       {error && <p className="text-red-600">{error}</p>}
 
       {/* Statistics cards */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {/* Total Tasks */}
         <div className="rounded-xl bg-white p-6 shadow-sm">
           <div className="flex justify-between">
@@ -216,7 +216,7 @@ function Dashboard() {
 
         {/* Completed Tasks */}
         <div className="rounded-xl bg-white p-6 shadow-sm">
-          <div className="flex justify-between">
+          <div className="flex items-center justify-between">
             <p className="text-sm font-medium text-gray-500">Completed</p>
             <button
               onClick={() => setTaskFilter("completed")}
@@ -254,49 +254,17 @@ function Dashboard() {
       </div>
       {/* Task List */}
       <div className="rounded-xl bg-white p-6 shadow-sm">
-        <div className="flex justify-between">
+       <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <h2 className="mb-5 text-xl font-bold text-gray-800">My Tasks</h2>
 
           <div className="mb-5 flex flex-wrap gap-3">
-            {/* <button
-              onClick={() => setTaskFilter("all")}
-              className={`rounded-lg px-4 py-2 text-sm font-medium ${
-                taskFilter === "all"
-                  ? "bg-blue-600 text-white"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              }`}
-            >
-              All
-            </button> */}
-
-            {/* <button
-              onClick={() => setTaskFilter("pending")}
-              className={`rounded-lg px-4 py-2 text-sm font-medium ${
-                taskFilter === "pending"
-                  ? "bg-blue-600 text-white"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              }`}
-            >
-              Pending
-            </button> */}
-
-            {/* <button
-              onClick={() => setTaskFilter("completed")}
-              className={`rounded-lg px-4 py-2 text-sm font-medium ${
-                taskFilter === "completed"
-                  ? "bg-blue-600 text-white"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              }`}
-            >
-              Completed
-            </button> */}
             <div className="mb-5">
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
                 placeholder="Search tasks by title..."
-                className="rounded-lg border border-gray-300 px-3 focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none sm:w-64"
               />
             </div>
           </div>
@@ -304,7 +272,7 @@ function Dashboard() {
           <button
             type="button"
             onClick={() => setShowAddForm(!showAddForm)}
-            className="mb-4 rounded-lg bg-blue-600 px-4 font-medium text-white hover:bg-blue-700"
+            className="rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700"
           >
             {showAddForm ? "Cancel" : "+ Add Task"}
           </button>
@@ -466,7 +434,7 @@ function Dashboard() {
             {filteredTasks.map((task) => (
               <div
                 key={task.id}
-                className="flex items-center justify-between rounded-lg border border-gray-200 p-4"
+                className="flex flex-col gap-4 rounded-lg border border-gray-200 p-4 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
                   <h3 className="font-semibold text-gray-800">{task.title}</h3>
@@ -492,7 +460,7 @@ function Dashboard() {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => handleEditClick(task)}
@@ -527,7 +495,7 @@ function Dashboard() {
         )}
 
         {totalPages > 1 && (
-          <div className="mt-6 flex items-center justify-between border-t border-gray-200 pt-4">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 pt-4">
             <button
               onClick={() => setPageNumber(pageNumber - 1)}
               disabled={pageNumber === 1}
