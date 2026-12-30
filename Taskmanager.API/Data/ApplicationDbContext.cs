@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Taskmanager.API.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Taskmanager.API.Identity;
+using Taskmanager.API.CMS.Models;
 
 namespace Taskmanager.API.Data;
 
@@ -14,6 +15,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     }
 
     public DbSet<TaskItem> Tasks { get; set; }
+    public DbSet<LandingPageContent> LandingPageContents { get; set; }
     public DbSet<EmailVerification> EmailVerifications { get; set; }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

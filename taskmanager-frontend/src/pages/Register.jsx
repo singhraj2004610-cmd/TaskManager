@@ -185,7 +185,7 @@ function Register() {
                     event.target.value.replace(/[^0-9]/g, "").slice(0, 10),
                   )
                 }
-                placeholder="Enter your phone number"
+                placeholder="98XXXXXXXX"
                 required
                 minLength={10}
                 maxLength={10}

@@ -23,17 +23,29 @@ function ForgotPassword({ onClose }) {
   const [loading, setLoading] = useState(false);
 
   const [countdown, setCountdown] = useState(0);
+  const [expiresAt, setExpiresAt] = useState(null);
   const [resending, setResending] = useState(false);
 
-  useEffect(() => {
-    if (step !== 2 || countdown <= 0) return;
 
-    const timer = setInterval(() => {
-      setCountdown((previous) => (previous > 0 ? previous - 1 : 0));
-    }, 1000);
+useEffect(() => {
+  if (step !== 2 || !expiresAt) return;
 
-    return () => clearInterval(timer);
-  }, [step, countdown]);
+  const updateCountdown = () => {
+    const remaining = Math.max(
+      0,
+      Math.ceil((new Date(expiresAt).getTime() - Date.now()) / 1000)
+    );
+
+    setCountdown(remaining);
+  };
+
+  updateCountdown();
+
+  const timer = setInterval(updateCountdown, 250);
+
+  return () => clearInterval(timer);
+}, [step, expiresAt]);
+
 
   async function handleSendOtp(event) {
     event.preventDefault();
@@ -42,12 +54,12 @@ function ForgotPassword({ onClose }) {
     try {
       setLoading(true);
 
-      const result = await forgotPassword(email);
+     const result = await forgotPassword(email);
 
-      setMessage(result);
-      setOtp("");
-      setCountdown(40);
-      setStep(2);
+setMessage(result.message);
+setOtp("");
+setExpiresAt(result.expiresAt);
+setStep(2);
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -60,11 +72,11 @@ function ForgotPassword({ onClose }) {
       setResending(true);
       setMessage("");
 
-      const result = await resendResetOtp(email);
+    const result = await resendResetOtp(email);
 
-      setOtp("");
-      setCountdown(40);
-      setMessage(result);
+setOtp("");
+setExpiresAt(result.expiresAt);
+setMessage(result.message);
     } catch (error) {
       setMessage(error.message);
     } finally {

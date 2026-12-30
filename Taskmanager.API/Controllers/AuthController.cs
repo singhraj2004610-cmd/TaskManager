@@ -150,6 +150,7 @@ public class AuthController : ControllerBase
                 e.Email == email &&
                 e.Purpose == "Registration");
 
+
         if (verification == null)
         {
             return BadRequest("No pending registration found. Please register again.");
@@ -261,6 +262,17 @@ public class AuthController : ControllerBase
             );
         }
 
+        var roleResult = await _userManager.AddToRoleAsync(user, "User");
+
+        if (!roleResult.Succeeded)
+        {
+            await _userManager.DeleteAsync(user);
+
+            return BadRequest(
+                roleResult.Errors.Select(error => error.Description)
+            );
+        }
+
         // Delete the pending verification after successful registration.
         _context.EmailVerifications.Remove(verification);
         await _context.SaveChangesAsync();
@@ -300,7 +312,7 @@ public class AuthController : ControllerBase
             return Unauthorized("Invalid email or password.");
         }
 
-        var token = GenerateJwtToken(user);
+        var token = await GenerateJwtToken(user);
 
         var response = new AuthResponseDto
         {
@@ -346,11 +358,13 @@ public class AuthController : ControllerBase
             _context.EmailVerifications.Add(verification);
         }
 
-        // Generate a new four-digit OTP.
+        // Generate a new six-digit OTP.
         var otp = _otpService.GenerateOtp();
 
         verification.OtpHash = _otpService.HashOtp(email, otp);
-        verification.ExpiresAt = DateTime.UtcNow.AddSeconds(40);
+        var expiresAt = DateTime.UtcNow.AddSeconds(40);
+
+        verification.ExpiresAt = expiresAt;
         verification.CreatedAt = DateTime.UtcNow;
         verification.FailedAttempts = 0;
         verification.Purpose = "PasswordReset";
@@ -368,47 +382,60 @@ public class AuthController : ControllerBase
             "If you did not request this, please ignore this email."
         );
 
-        return Ok(
-            "If an account exists, a password reset OTP will be sent."
-        );
-    }
-
-    [HttpPost("resend-reset-otp")]
-    public async Task<IActionResult> ResendResetOtp(ForgotPasswordDto dto)
-    {
-        var email = dto.Email.Trim().ToLowerInvariant();
-
-        var user = await _userManager.FindByEmailAsync(email);
-
-        if (user != null)
+        return Ok(new
         {
-            var verification = await _context.EmailVerifications
-                .FirstOrDefaultAsync(e =>
-                    e.Email == email &&
-                    e.Purpose == "PasswordReset");
-
-            if (verification != null)
-            {
-                var otp = _otpService.GenerateOtp();
-
-                verification.OtpHash = _otpService.HashOtp(email, otp);
-                verification.ExpiresAt = DateTime.UtcNow.AddSeconds(40);
-                verification.CreatedAt = DateTime.UtcNow;
-                verification.FailedAttempts = 0;
-
-                await _context.SaveChangesAsync();
-
-                await _emailService.SendEmailAsync(
-                    email,
-                    "Task Manager - Password Reset OTP",
-                    $"Your new password reset code is: {otp}\n\n" +
-                    "This code expires in 40 seconds."
-                );
-            }
-        }
-
-        return Ok("If an account and pending password reset exist, a new OTP has been sent.");
+            message = "If an account exists, a password reset OTP will be sent.",
+            expiresAt = expiresAt
+        });
     }
+
+   
+[HttpPost("resend-reset-otp")]
+public async Task<IActionResult> ResendResetOtp(ForgotPasswordDto dto)
+{
+    DateTime? resendExpiresAt = null;
+
+    var email = dto.Email.Trim().ToLowerInvariant();
+
+    var user = await _userManager.FindByEmailAsync(email);
+
+    if (user != null)
+    {
+        var verification = await _context.EmailVerifications
+            .FirstOrDefaultAsync(e =>
+                e.Email == email &&
+                e.Purpose == "PasswordReset");
+
+        if (verification != null)
+        {
+            var otp = _otpService.GenerateOtp();
+
+            verification.OtpHash = _otpService.HashOtp(email, otp);
+
+            resendExpiresAt = DateTime.UtcNow.AddSeconds(40);
+
+            verification.ExpiresAt = resendExpiresAt.Value;
+            verification.CreatedAt = DateTime.UtcNow;
+            verification.FailedAttempts = 0;
+
+            await _context.SaveChangesAsync();
+
+            await _emailService.SendEmailAsync(
+                email,
+                "Task Manager - Password Reset OTP",
+                $"Your new password reset code is: {otp}\n\n" +
+                "This code expires in 40 seconds."
+            );
+        }
+    }
+
+    return Ok(new
+    {
+        message = "If an account and pending password reset exist, a new OTP has been sent.",
+        expiresAt = resendExpiresAt
+    });
+}
+
 
     [HttpPost("verify-reset-otp")]
     public async Task<IActionResult> VerifyResetOtp(
@@ -520,8 +547,39 @@ public class AuthController : ControllerBase
         return Ok("Password has been reset successfully. You can now log in.");
     }
 
+
+    [HttpPost("profile/change-password")]
+    [Authorize]
+    public async Task<IActionResult> ChangeProfilePassword(
+        ChangeProfilePasswordDto dto)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        var user = await _userManager.FindByIdAsync(userId!);
+
+        if (user == null)
+            return Unauthorized("User account not found.");
+
+        var result = await _userManager.ChangePasswordAsync(
+            user,
+            dto.CurrentPassword,
+            dto.NewPassword
+        );
+
+        if (!result.Succeeded)
+        {
+            return BadRequest(
+                result.Errors.Select(error => error.Description)
+            );
+        }
+
+        return Ok("Your password has been changed successfully.");
+    }
+
+
     [HttpGet("me")]
     [Authorize]
+
     public async Task<IActionResult> GetCurrentUser()
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -533,16 +591,59 @@ public class AuthController : ControllerBase
             return NotFound("User not found.");
         }
 
+        var roles = await _userManager.GetRolesAsync(user);
+
         return Ok(new
         {
             user.Id,
             user.FullName,
             user.Email,
-            user.PhoneNumber
+            user.PhoneNumber,
+            Roles = roles
         });
     }
 
-    private string GenerateJwtToken(ApplicationUser user)
+
+[HttpPut("profile")]
+[Authorize]
+public async Task<IActionResult> UpdateProfile(UpdateProfileDto dto)
+{
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+    var user = await _userManager.FindByIdAsync(userId!);
+
+    if (user == null)
+        return Unauthorized("User account not found.");
+
+    user.FullName = dto.FullName.Trim();
+
+    user.PhoneNumber = string.IsNullOrWhiteSpace(dto.PhoneNumber)
+        ? null
+        : dto.PhoneNumber.Trim();
+
+    var result = await _userManager.UpdateAsync(user);
+
+    if (!result.Succeeded)
+    {
+        return BadRequest(
+            result.Errors.Select(error => error.Description)
+        );
+    }
+
+    var roles = await _userManager.GetRolesAsync(user);
+
+    return Ok(new
+    {
+        user.Id,
+        user.FullName,
+        user.Email,
+        user.PhoneNumber,
+        Roles = roles
+    });
+}
+
+
+    private async Task<string> GenerateJwtToken(ApplicationUser user)
     {
         var jwtKey = _configuration["Jwt:Key"]!;
         var issuer = _configuration["Jwt:Issuer"];
@@ -557,11 +658,26 @@ public class AuthController : ControllerBase
             SecurityAlgorithms.HmacSha256
         );
 
-        var claims = new[]
-        {
+        // Get the roles assigned to this user.
+        var roles = await _userManager.GetRolesAsync(user);
+
+        var securityStamp = await _userManager.GetSecurityStampAsync(user);
+
+        var claims = new List<Claim>
+    {
         new Claim(ClaimTypes.NameIdentifier, user.Id),
-        new Claim(ClaimTypes.Email, user.Email!)
+        new Claim(ClaimTypes.Email, user.Email!),
+        new Claim(
+        "AspNet.Identity.SecurityStamp",
+        user.SecurityStamp!
+    )
     };
+
+        // Add each role to the JWT claims.
+        foreach (var role in roles)
+        {
+            claims.Add(new Claim(ClaimTypes.Role, role));
+        }
 
         var token = new JwtSecurityToken(
             issuer: issuer,

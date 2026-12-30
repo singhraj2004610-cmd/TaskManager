@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import { loginUser } from "../services/api";
+import { loginUser, getCurrentUser } from "../services/api";
 import ForgotPassword from "./ForgotPassword";
 
 function Login() {
@@ -21,9 +21,17 @@ function Login() {
 
       localStorage.setItem("token", result.token);
 
+      // Get the logged-in user's information and roles
+      const user = await getCurrentUser(result.token);
+
       window.dispatchEvent(new Event("authChanged"));
 
-      navigate("/dashboard");
+      // Navigate according to the user's role
+      if (user.roles.includes("Admin")) {
+        navigate("/admin");
+      } else {
+        navigate("/dashboard");
+      }
     } catch (error) {
       setMessage(error.message);
     }

@@ -154,6 +154,249 @@ namespace Taskmanager.API.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Taskmanager.API.CMS.Models.LandingPageContent", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CompletedTasksLabel")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CompletedTasksValue")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CtaButtonText")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CtaDescription")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CtaFooterText")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CtaHeading")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("DashboardBadge")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("DashboardDescription")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("DashboardHeading")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("DashboardTagText")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("DashboardTitle")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("DashboardWelcomeText")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Feature1Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Feature1Icon")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Feature1Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Feature2Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Feature2Icon")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Feature2Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Feature3Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Feature3Icon")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Feature3Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Feature4Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Feature4Icon")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Feature4Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("FeaturesBadge")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("FeaturesDescription")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("FeaturesHeading")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("HeroBadge")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("HeroDescription")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("HeroHeading")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("HeroImageUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("HeroPrimaryButtonText")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("HeroSecondaryButtonText")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("HowItWorksBadge")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("HowItWorksDescription")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("HowItWorksHeading")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("PendingTasksLabel")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("PendingTasksValue")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RecentTask1Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RecentTask1Status")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RecentTask1Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RecentTask2Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RecentTask2Status")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RecentTask2Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RecentTask3Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RecentTask3Status")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RecentTask3Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RecentTasksHeading")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Step1Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Step1Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Step2Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Step2Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Step3Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Step3Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("TotalTasksLabel")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("TotalTasksValue")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LandingPageContents");
+                });
+
             modelBuilder.Entity("Taskmanager.API.Identity.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")

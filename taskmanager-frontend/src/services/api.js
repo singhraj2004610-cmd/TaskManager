@@ -113,22 +113,23 @@ export async function loginUser(email, password) {
   return data
 }
 
+
 export async function forgotPassword(email) {
   const response = await fetch(`${API_BASE_URL}/auth/forgot-password`, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({ email }),
-  })
+  });
 
-  const data = await response.text()
+  const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(data)
+    throw new Error(data.message || "Failed to send OTP.");
   }
 
-  return data
+  return data;
 }
 
 export async function resendResetOtp(email) {
@@ -143,14 +144,15 @@ export async function resendResetOtp(email) {
     }
   );
 
-  const data = await response.text();
+  const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(data);
+    throw new Error(data.message || "Failed to resend OTP.");
   }
 
   return data;
 }
+
 
 export async function verifyResetOtp(email, otp) {
   const response = await fetch(`${API_BASE_URL}/auth/verify-reset-otp`, {
@@ -214,18 +216,112 @@ export async function resetPassword(
 
 export async function getCurrentUser(token) {
   const response = await fetch(`${API_BASE_URL}/auth/me`, {
-    method: 'GET',
+    method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
     },
-  })
+  });
 
-  if (!response.ok) {
-    throw new Error('Your session is invalid or expired.')
+  const text = await response.text();
+
+  let data = {};
+
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    throw new Error("Server returned an invalid response.");
   }
 
-  return await response.json()
+  if (!response.ok) {
+    throw new Error(
+      data.message || "Your session is invalid or expired."
+    );
+  }
+
+  return data;
 }
+
+
+export async function changeProfilePassword(data, token) {
+  const response = await fetch(
+    `${API_BASE_URL}/auth/profile/change-password`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    }
+  );
+
+  const text = await response.text();
+
+  let result;
+
+  try {
+    result = JSON.parse(text);
+  } catch {
+    result = text;
+  }
+
+  if (!response.ok) {
+    const errorMessage = Array.isArray(result)
+      ? result.join('\n')
+      : typeof result === 'string'
+        ? result
+        : result.message || result.title || 'Password change failed.';
+
+    throw new Error(errorMessage);
+  }
+
+  return result;
+}
+
+
+
+export async function updateProfile(profileData, token) {
+  const response = await fetch(`${API_BASE_URL}/auth/profile`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(profileData),
+  });
+
+  const responseText = await response.text();
+
+  let data = null;
+
+  if (responseText) {
+    try {
+      data = JSON.parse(responseText);
+    } catch {
+      throw new Error("The server returned an invalid response.");
+    }
+  }
+
+  if (!response.ok) {
+    const errorMessage =
+      typeof data === "string"
+        ? data
+        : data?.message ||
+          (Array.isArray(data)
+            ? data.join(", ")
+            : `Profile update failed (${response.status}).`);
+
+    throw new Error(errorMessage);
+  }
+
+  if (!data) {
+    throw new Error("The server returned an empty response.");
+  }
+
+  return data;
+}
+
+
 
 export async function getTasks(
   token,
@@ -313,4 +409,122 @@ export async function deleteTask(token, taskId) {
   if (!response.ok) {
     throw new Error('Failed to delete task.')
   }
+}
+
+
+export async function getAdminDashboard(token) {
+  const response = await fetch(`${API_BASE_URL}/admin/dashboard`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const text = await response.text();
+
+  let data = {};
+
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    throw new Error("Server returned an invalid response.");
+  }
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to access Admin Dashboard.");
+  }
+
+  return data;
+}
+
+export async function getLandingPageContent() {
+  const response = await fetch(`${API_BASE_URL}/landing-page`);
+
+  if (!response.ok) {
+    throw new Error("Failed to load landing page content.");
+  }
+
+  return await response.json();
+}
+
+
+export async function updateLandingPageContent(content, token) {
+  if (!token) {
+    throw new Error("You must be logged in as an Admin.");
+  }
+
+  const response = await fetch(`${API_BASE_URL}/landing-page`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(content),
+  });
+
+  const text = await response.text();
+
+  let data = {};
+
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    data = { message: text };
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      data.message || data.title || "Failed to update landing page content."
+    );
+  }
+
+  return data;
+}
+
+
+
+export async function uploadHeroImage(image, token) {
+  if (!token) {
+    throw new Error("You must be logged in as an Admin.");
+  }
+
+  if (!image) {
+    throw new Error("Please select an image first.");
+  }
+
+  const formData = new FormData();
+  formData.append("image", image);
+
+  const response = await fetch(
+    `${API_BASE_URL}/landing-page/upload-hero-image`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: formData,
+    }
+  );
+
+  const text = await response.text();
+
+  let data = {};
+
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    throw new Error("Server returned an invalid response.");
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      data.message || data.title || "Image upload failed."
+    );
+  }
+
+  if (!data.imageUrl) {
+    throw new Error("Server did not return an image URL.");
+  }
+
+  return data;
 }
